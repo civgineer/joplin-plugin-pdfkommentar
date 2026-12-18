@@ -1,16 +1,25 @@
 {
-	"manifest_version": 1,
-	"id": "com.sz.pdfkommentar",
-	"app_min_version": "3.7",
-	"version": "1.0.0",
-	"name": "PDFKommentar",
-	"description": "PDFKommentar",
-	"author": "SZ",
-	"homepage_url": "",
-	"repository_url": "",
-	"keywords": [],
-	"categories": [],
-	"screenshots": [],
-	"icons": {},
-	"promo_tile": {}
+    "manifest_version": 1,
+    "id": "com.sz.pdfkommentar",
+    "app_min_version": "3.7",
+    "version": "1.0.0",
+    "name": "PDFKommentar",
+    "description": "PDFKommentar is a comprehensive PDF integration plugin for Joplin. It provides PDF viewing, annotations, comments, and OCR-based text recognition. It also supports diagram creation and editing, allowing users to work with and organize PDF documents directly within Joplin.",
+    "author": "SZ",
+    "homepage_url": "https://github.com/civgineer/joplin-plugin-pdfkommentar",
+    "repository_url": "https://github.com/civgineer/joplin-plugin-pdfkommentar",
+    "keywords": [
+        "PDF",
+        "comments",
+        "annotations",
+        "OCR"
+    ],
+    "categories": [
+        "files",
+        "viewer",
+        "productivity"
+    ],
+    "screenshots": [],
+    "icons": {},
+    "promo_tile": {}
 }
