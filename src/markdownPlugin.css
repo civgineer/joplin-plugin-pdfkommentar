@@ -1,0 +1,164 @@
+/* PDFKommentar – samme farge, kanttykkelse og avrunding som PDF-viseren */
+:root {
+    --pdfk-text-bg: rgba(205, 174, 91, 0.17);
+    --pdfk-text-border: rgba(174, 137, 55, 0.54);
+    --pdfk-extracted-bg: rgba(112, 169, 128, 0.18);
+    --pdfk-extracted-border: rgba(76, 137, 96, 0.55);
+    --pdfk-math-bg: rgba(113, 151, 193, 0.18);
+    --pdfk-math-border: rgba(77, 121, 170, 0.55);
+}
+
+.pdfkommentar-navigation {
+    display: block;
+    margin: 0.55em 0;
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--pdfk-text-border);
+    border-radius: 4px;
+    background: var(--pdfk-text-bg);
+    cursor: pointer;
+    transition: background-color 100ms ease, border-color 100ms ease;
+    box-sizing: border-box;
+}
+
+.pdfkommentar-navigation.pdfkommentar-text {
+    border-color: var(--pdfk-text-border);
+    background: var(--pdfk-text-bg);
+}
+.pdfkommentar-navigation.pdfkommentar-extracted {
+    border-color: var(--pdfk-extracted-border);
+    background: var(--pdfk-extracted-bg);
+}
+.pdfkommentar-navigation.pdfkommentar-math {
+    border-color: var(--pdfk-math-border);
+    background: var(--pdfk-math-bg);
+}
+
+.pdfkommentar-navigation:hover {
+    background: color-mix(in srgb, var(--pdfk-text-bg) 82%, #000 18%);
+    border-color: color-mix(in srgb, var(--pdfk-text-border) 82%, #000 18%);
+}
+.pdfkommentar-navigation.pdfkommentar-extracted:hover {
+    background: color-mix(in srgb, var(--pdfk-extracted-bg) 82%, #000 18%);
+    border-color: color-mix(in srgb, var(--pdfk-extracted-border) 82%, #000 18%);
+}
+.pdfkommentar-navigation.pdfkommentar-math:hover {
+    background: color-mix(in srgb, var(--pdfk-math-bg) 82%, #000 18%);
+    border-color: color-mix(in srgb, var(--pdfk-math-border) 82%, #000 18%);
+}
+
+.pdfkommentar-navigation:focus-visible {
+    outline: 2px solid rgba(120, 145, 170, 0.55);
+    outline-offset: 2px;
+}
+
+.pdfkommentar-navigation .pdfkommentar-content > :first-child { margin-top: 0; }
+.pdfkommentar-navigation .pdfkommentar-content > :last-child { margin-bottom: 0; }
+
+/* Joplin bruker denne kilden ved Rich Text -> Markdown-konvertering.
+   Den skal være tilgjengelig for Joplin, men ikke vises som kommentarinnhold. */
+.joplin-editable > pre.joplin-source {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+}
+
+/* PDFD1/PDFL1/PDFH1 er skjulte metadata-poster uten synlig innhold. */
+.joplin-editable.pdfkommentar-metadata {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.pdfkommentar-metadata-placeholder {
+    display: none !important;
+}
+
+.pdfkommentar-navigation .pdfkommentar-content {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.pdfkommentar-navigation .pdfkommentar-content > p:first-child {
+    margin-top: 0 !important;
+    margin-block-start: 0 !important;
+}
+/* Skjul eventuelle gamle tekniske hjelpebilder fra eldre kommentarer. */
+p:has(> img[alt="pdfkommentar-resource"]) {
+    display: none !important;
+}
+img[alt="pdfkommentar-resource"] {
+    display: none !important;
+}
+
+/* Full markeringsramme rundt hele Joplin-blokken når kommentaren er valgt.
+   Fokus kan ligge enten på Joplin-wrapperen eller på selve kommentaren. */
+.joplin-editable.pdfkommentar-editable {
+    position: relative !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+    outline: none !important;
+}
+
+.joplin-editable.pdfkommentar-editable:focus,
+.joplin-editable.pdfkommentar-editable:focus-within,
+.joplin-editable.pdfkommentar-editable:has(.pdfkommentar-navigation:focus) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.joplin-editable.pdfkommentar-editable:focus::after,
+.joplin-editable.pdfkommentar-editable:focus-within::after,
+.joplin-editable.pdfkommentar-editable:has(.pdfkommentar-navigation:focus)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+    border: 2px solid rgba(137, 190, 235, 0.95);
+    border-radius: 6px;
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.pdfkommentar-navigation:focus,
+.pdfkommentar-navigation:focus-visible {
+    outline: none !important;
+}
+
+/* Diagrammer – egen lys lilla kommentarblokk */
+:root {
+    --pdfk-diagram-bg: rgba(177, 153, 211, 0.20);
+    --pdfk-diagram-border: rgba(142, 120, 174, 0.72);
+}
+.pdfkommentar-navigation.pdfkommentar-diagram {
+    background: var(--pdfk-diagram-bg);
+    border-color: var(--pdfk-diagram-border);
+    padding: 0.55em;
+    overflow-x: auto;
+}
+.pdfkommentar-navigation.pdfkommentar-diagram:hover {
+    background: rgba(177, 153, 211, 0.29);
+    border-color: #8e78ae;
+}
+.pdfkommentar-diagram-content { min-width: 0; }
+.pdfkommentar-diagram-svg { display: block; width: 100%; height: auto; min-width: 360px; max-height: 720px; }
+/* Avhengigheter i Markdown vises som de avrundede tekstfeltene i diagrameditoren. */
+.pdfkommentar-diagram-edge-label-box {
+    fill: #f0eafb;
+    stroke: #a995c8;
+    stroke-width: 1.2;
+}
+.pdfkommentar-diagram-edge-label {
+    fill: #30263e;
+    font-size: 11px;
+    font-family: inherit;
+}
+
+/* Valgt diagram i Markdown – lys lilla markering. */
+.pdfkommentar-navigation.pdfkommentar-diagram.pdfkommentar-diagram-selected {
+    border-color: #8065aa !important;
+    background: rgba(177, 153, 211, 0.30) !important;
+    box-shadow: 0 0 0 2px rgba(128, 101, 170, 0.24);
+}
